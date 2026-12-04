@@ -22,7 +22,15 @@ export interface StructuredLogEntry {
 }
 
 const SERVICE_NAME = 'intelligent-inventory';
-const BLOCKED_METADATA_KEYS = new Set(['note', 'notes', 'freeText', 'password', 'token']);
+const BLOCKED_METADATA_KEYS = new Set([
+  'note',
+  'notes',
+  'freetext',
+  'managernote',
+  'password',
+  'token',
+  'secret',
+]);
 
 function sanitizeMetadata(
   metadata?: LogMetadata,
@@ -33,7 +41,7 @@ function sanitizeMetadata(
 
   const sanitized: Record<string, string | number | boolean | null> = {};
   for (const [key, value] of Object.entries(metadata)) {
-    if (value === undefined || BLOCKED_METADATA_KEYS.has(key)) {
+    if (value === undefined || BLOCKED_METADATA_KEYS.has(key.toLowerCase())) {
       continue;
     }
     sanitized[key] = value;
