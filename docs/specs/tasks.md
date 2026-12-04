@@ -68,9 +68,9 @@ TASK-003                   TASK-004
 - Create `README.md` skeleton with project overview, links to `docs/specs/`, `make` build/run/test instructions, and a placeholder section for the **AI Collaboration Narrative** (to be finalized in `TASK-007`).
 
 **Done when:**
-- [ ] `.agents/AGENTS.md`, `.gitignore`, `Makefile`, and `README.md` exist in the repository
-- [ ] `make help` (or `make` targets) are cleanly documented and valid
-- [ ] Dedicated atomic commit created: `chore(repo): add agent rules gitignore makefile and readme skeleton [TASK-000]`
+- [x] `.agents/AGENTS.md`, `.gitignore`, `Makefile`, and `README.md` exist in the repository
+- [x] `make help` (or `make` targets) are cleanly documented and valid
+- [x] Dedicated atomic commit created: `chore(repo): add agent rules gitignore makefile and readme skeleton [TASK-000]`
 
 ---
 
@@ -87,9 +87,9 @@ TASK-003                   TASK-004
 - Define semantic W3C-aligned CSS custom properties (`color.surface.*`, `color.text.*`, `color.status.*`, `space.*`, `radius.*`) in global styles and map them in Tailwind configuration.
 
 **Done when:**
-- [ ] `make check` and `make build` succeed cleanly (with a baseline smoke test)
-- [ ] Semantic design tokens from `ui-spec.md` §4 are defined without hardcoded component colors
-- [ ] Dedicated atomic commit created: `chore(frontend): scaffold nextjs typescript vitest and semantic tokens [TASK-001]`
+- [x] `make check` and `make build` succeed cleanly (with a baseline smoke test)
+- [x] Semantic design tokens from `ui-spec.md` §4 are defined without hardcoded component colors
+- [x] Dedicated atomic commit created: `chore(frontend): scaffold nextjs typescript vitest and semantic tokens [TASK-001]`
 
 ---
 
@@ -111,9 +111,9 @@ TASK-003                   TASK-004
 - Write comprehensive unit tests covering the `90` vs `91` day boundary (`AC-02.2`), `120` vs `121` boundary, filter composability, and cascading model reset.
 
 **Done when:**
-- [ ] All unit tests in `src/domain/__tests__/inventoryRules.test.ts` pass via `make test`
-- [ ] `daysInInventory === 90` is verified as `standard` and `91` as `aging`
-- [ ] Dedicated atomic commit created: `feat(domain): add inventory types constants and pure aging filter rules [TASK-002]`
+- [x] All unit tests in `src/domain/__tests__/inventoryRules.test.ts` pass via `make test`
+- [x] `daysInInventory === 90` is verified as `standard` and `91` as `aging`
+- [x] Dedicated atomic commit created: `feat(domain): add inventory types constants and pure aging filter rules [TASK-002]`
 
 ---
 
@@ -134,9 +134,9 @@ TASK-003                   TASK-004
 - Write Route Handler integration tests covering happy path, reload persistence, invalid status/note > 500 chars (`400`), unknown vehicle (`404`), and read-only store error (`503` `STORE_READ_ONLY`).
 
 **Done when:**
-- [ ] All Route Handler tests pass via `make check`
-- [ ] `PATCH` updates persist in the local JSON store and return the standard error envelope on invalid requests
-- [ ] Dedicated atomic commit created: `feat(api): add mock json store and v1 route handlers [TASK-003]`
+- [x] All Route Handler tests pass via `make check`
+- [x] `PATCH` updates persist in the local JSON store and return the standard error envelope on invalid requests
+- [x] Dedicated atomic commit created: `feat(api): add mock json store and v1 route handlers [TASK-003]`
 
 ---
 
@@ -153,9 +153,9 @@ TASK-003                   TASK-004
 - Write unit tests mocking `fetch` for correlation/`traceparent` header injection, error normalization, and `STORE_READ_ONLY` fallback behavior.
 
 **Done when:**
-- [ ] Unit tests for `inventoryClient` and `logger` pass via `make check`
-- [ ] No free-text manager notes are emitted in structured log metadata
-- [ ] Dedicated atomic commit created: `feat(client): add typed inventory api client and structured logger [TASK-004]`
+- [x] Unit tests for `inventoryClient` and `logger` pass via `make check`
+- [x] No free-text manager notes are emitted in structured log metadata
+- [x] Dedicated atomic commit created: `feat(client): add typed inventory api client and structured logger [TASK-004]`
 
 ---
 
@@ -172,9 +172,9 @@ TASK-003                   TASK-004
 - Add React Testing Library component tests verifying filtering, cascading model reset, `=90` vs `>90` badge rendering, empty state, and error retry.
 
 **Done when:**
-- [ ] Component tests cover `US-01`, `US-02`, and `US-04` including loading, empty, and error states
-- [ ] Aging badges always pair color with explicit text labels (`WCAG 2.2`)
-- [ ] Dedicated atomic commit created: `feat(ui): build inventory dashboard kpis filters and list [TASK-005]`
+- [x] Component tests cover `US-01`, `US-02`, and `US-04` including loading, empty, and error states
+- [x] Aging badges always pair color with explicit text labels (`WCAG 2.2`)
+- [x] Dedicated atomic commit created: `feat(ui): build inventory dashboard kpis filters and list [TASK-005]`
 
 ---
 
@@ -191,9 +191,9 @@ TASK-003                   TASK-004
 - Write RTL integration tests covering action creation, update, missing-selection validation, and save-failure input preservation + retry.
 
 **Done when:**
-- [ ] Integration tests for `AC-03.1` through `AC-03.4` pass via `make check`
-- [ ] Focus returns to the triggering row button on modal close
-- [ ] Dedicated atomic commit created: `feat(ui): add action logging modal with validation and error recovery [TASK-006]`
+- [x] Integration tests for `AC-03.1` through `AC-03.4` pass via `make check`
+- [x] Focus returns to the triggering row button on modal close
+- [x] Dedicated atomic commit created: `feat(ui): add action logging modal with validation and error recovery [TASK-006]`
 
 ---
 
@@ -209,9 +209,9 @@ TASK-003                   TASK-004
 - Finalize `README.md` with verified build/run/test instructions, `make` command reference, and the complete **AI Collaboration Narrative** (SDD workflow, HITL gates, verification strategy, and lessons learned).
 
 **Done when:**
-- [ ] `make check`, `make build`, and live `GET`/`PATCH` reload persistence verification pass after all final edits
-- [ ] `README.md` includes verified commands and the completed AI Collaboration Narrative
-- [ ] Dedicated atomic commit created: `docs(deliverables): finalize readme and ai collaboration narrative [TASK-007]`
+- [x] `make check`, `make build`, and live `GET`/`PATCH` reload persistence verification pass after all final edits
+- [x] `README.md` includes verified commands and the completed AI Collaboration Narrative
+- [x] `Dedicated atomic commit created`: `docs(deliverables): finalize readme ai narrative and video script [TASK-007]`
 
 **Human Release Gate (Post-TASK-007 — Human Only):**
 - [ ] Human records and submits the 5–10 minute video walkthrough (Deliverable #3)
@@ -222,11 +222,11 @@ TASK-003                   TASK-004
 
 | Task ID | Title | Status | Commit SHA |
 |---|---|---|---|
-| TASK-000 | Establish Repository Baseline, AI Governance, and Developer DX | Pending | — |
-| TASK-001 | Scaffold Next.js App, Test Harness, and Semantic Design Tokens | Pending | — |
-| TASK-002 | Implement Domain Types, Constants, and Pure `inventoryRules.ts` Engine | Pending | — |
-| TASK-003 | Implement Mock JSON Persistence Store and `/api/v1` Route Handlers | Pending | — |
-| TASK-004 | Implement Typed API Client, Read-Only Fallback, and Structured Logger | Pending | — |
-| TASK-005 | Build Dashboard Shell, KPIs, Filter Bar, and Inventory List UI | Pending | — |
-| TASK-006 | Build Action Logging Modal, History View, and Error Recovery Flow | Pending | — |
-| TASK-007 | QA Verification and Final README + AI Collaboration Narrative | Pending | — |
+| TASK-000 | Establish Repository Baseline, AI Governance, and Developer DX | Done | `a04cde4` |
+| TASK-001 | Scaffold Next.js App, Test Harness, and Semantic Design Tokens | Done | `1db15ce` |
+| TASK-002 | Implement Domain Types, Constants, and Pure `inventoryRules.ts` Engine | Done | `981d30a` |
+| TASK-003 | Implement Mock JSON Persistence Store and `/api/v1` Route Handlers | Done | `1af6aab` |
+| TASK-004 | Implement Typed API Client, Read-Only Fallback, and Structured Logger | Done | `16dfcc4` |
+| TASK-005 | Build Dashboard Shell, KPIs, Filter Bar, and Inventory List UI | Done | `7e98444` |
+| TASK-006 | Build Action Logging Modal, History View, and Error Recovery Flow | Done | `66fe3cb` |
+| TASK-007 | QA Verification and Final README + AI Collaboration Narrative | Done | `dd6a705` |
