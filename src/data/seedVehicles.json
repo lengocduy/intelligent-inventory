@@ -1,0 +1,317 @@
+[
+  {
+    "id": "veh-001",
+    "vin": "1FTFW1E85NFA10293",
+    "stockNumber": "STK-1001",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2024,
+    "price": 54900,
+    "arrivedAt": "2026-06-12T00:00:00.000Z",
+    "daysInInventory": 175,
+    "currentAction": {
+      "status": "PRICE_REDUCTION_PLANNED",
+      "note": "Reduce by $1,500 ahead of weekend promo.",
+      "updatedAt": "2026-11-28T15:30:00.000Z"
+    },
+    "actionHistory": [
+      {
+        "status": "PRICE_REDUCTION_PLANNED",
+        "note": "Reduce by $1,500 ahead of weekend promo.",
+        "updatedAt": "2026-11-28T15:30:00.000Z"
+      },
+      {
+        "status": "MARKETING_BOOST",
+        "note": "Featured in regional truck email campaign.",
+        "updatedAt": "2026-11-10T10:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "veh-002",
+    "vin": "5UXCR6C09P9R44812",
+    "stockNumber": "STK-1002",
+    "make": "BMW",
+    "model": "X5",
+    "year": 2023,
+    "price": 62400,
+    "arrivedAt": "2026-06-28T00:00:00.000Z",
+    "daysInInventory": 159,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-003",
+    "vin": "1GCUYDED8NZ512340",
+    "stockNumber": "STK-1003",
+    "make": "Chevrolet",
+    "model": "Silverado 1500",
+    "year": 2023,
+    "price": 48750,
+    "arrivedAt": "2026-07-11T00:00:00.000Z",
+    "daysInInventory": 146,
+    "currentAction": {
+      "status": "AUCTION_SCHEDULED",
+      "note": "Scheduled for Thursday wholesale lane.",
+      "updatedAt": "2026-11-30T11:20:00.000Z"
+    },
+    "actionHistory": [
+      {
+        "status": "AUCTION_SCHEDULED",
+        "note": "Scheduled for Thursday wholesale lane.",
+        "updatedAt": "2026-11-30T11:20:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "veh-004",
+    "vin": "1FM5K8GC4PGB88219",
+    "stockNumber": "STK-1004",
+    "make": "Ford",
+    "model": "Explorer",
+    "year": 2024,
+    "price": 43200,
+    "arrivedAt": "2026-07-23T00:00:00.000Z",
+    "daysInInventory": 134,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-005",
+    "vin": "2T3P1RFV8PW391044",
+    "stockNumber": "STK-1005",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2023,
+    "price": 34800,
+    "arrivedAt": "2026-08-05T00:00:00.000Z",
+    "daysInInventory": 121,
+    "currentAction": {
+      "status": "TRANSFER_REQUESTED",
+      "note": "Northside store has waitlisted buyer.",
+      "updatedAt": "2026-12-01T09:45:00.000Z"
+    },
+    "actionHistory": [
+      {
+        "status": "TRANSFER_REQUESTED",
+        "note": "Northside store has waitlisted buyer.",
+        "updatedAt": "2026-12-01T09:45:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "veh-006",
+    "vin": "5J6RW2H89NA019283",
+    "stockNumber": "STK-1006",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2023,
+    "price": 33900,
+    "arrivedAt": "2026-08-06T00:00:00.000Z",
+    "daysInInventory": 120,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-007",
+    "vin": "3MW5R7J04N8C77410",
+    "stockNumber": "STK-1007",
+    "make": "BMW",
+    "model": "330i",
+    "year": 2024,
+    "price": 46500,
+    "arrivedAt": "2026-08-14T00:00:00.000Z",
+    "daysInInventory": 112,
+    "currentAction": {
+      "status": "MARKETING_BOOST",
+      "note": "Added 360-degree walkaround photos.",
+      "updatedAt": "2026-11-26T14:10:00.000Z"
+    },
+    "actionHistory": [
+      {
+        "status": "MARKETING_BOOST",
+        "note": "Added 360-degree walkaround photos.",
+        "updatedAt": "2026-11-26T14:10:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "veh-008",
+    "vin": "3TMCZ5AN7PM603912",
+    "stockNumber": "STK-1008",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2024,
+    "price": 44100,
+    "arrivedAt": "2026-08-21T00:00:00.000Z",
+    "daysInInventory": 105,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-009",
+    "vin": "1GNSKCKD9PR228471",
+    "stockNumber": "STK-1009",
+    "make": "Chevrolet",
+    "model": "Tahoe",
+    "year": 2023,
+    "price": 66800,
+    "arrivedAt": "2026-08-28T00:00:00.000Z",
+    "daysInInventory": 98,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-010",
+    "vin": "1FA6P8CF5P5304821",
+    "stockNumber": "STK-1010",
+    "make": "Ford",
+    "model": "Mustang",
+    "year": 2024,
+    "price": 41900,
+    "arrivedAt": "2026-09-04T00:00:00.000Z",
+    "daysInInventory": 91,
+    "currentAction": {
+      "status": "NO_ACTION_NEEDED",
+      "note": "Active test-drive appointment booked for Saturday.",
+      "updatedAt": "2026-12-02T16:00:00.000Z"
+    },
+    "actionHistory": [
+      {
+        "status": "NO_ACTION_NEEDED",
+        "note": "Active test-drive appointment booked for Saturday.",
+        "updatedAt": "2026-12-02T16:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "veh-011",
+    "vin": "4T1G11AK4PU771290",
+    "stockNumber": "STK-1011",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2024,
+    "price": 29800,
+    "arrivedAt": "2026-09-05T00:00:00.000Z",
+    "daysInInventory": 90,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-012",
+    "vin": "1HGCV1F39PA044518",
+    "stockNumber": "STK-1012",
+    "make": "Honda",
+    "model": "Accord",
+    "year": 2024,
+    "price": 31500,
+    "arrivedAt": "2026-09-14T00:00:00.000Z",
+    "daysInInventory": 81,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-013",
+    "vin": "3GNAXKEV5PL192837",
+    "stockNumber": "STK-1013",
+    "make": "Chevrolet",
+    "model": "Equinox",
+    "year": 2024,
+    "price": 28400,
+    "arrivedAt": "2026-09-23T00:00:00.000Z",
+    "daysInInventory": 72,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-014",
+    "vin": "2HGFE2F59PH518294",
+    "stockNumber": "STK-1014",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2025,
+    "price": 26900,
+    "arrivedAt": "2026-10-02T00:00:00.000Z",
+    "daysInInventory": 63,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-015",
+    "vin": "1FTFW1E89PFB90412",
+    "stockNumber": "STK-1015",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2025,
+    "price": 58900,
+    "arrivedAt": "2026-10-11T00:00:00.000Z",
+    "daysInInventory": 54,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-016",
+    "vin": "5UXCR6C02R9T11835",
+    "stockNumber": "STK-1016",
+    "make": "BMW",
+    "model": "X5",
+    "year": 2025,
+    "price": 68900,
+    "arrivedAt": "2026-10-20T00:00:00.000Z",
+    "daysInInventory": 45,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-017",
+    "vin": "2T3P1RFV3RW449012",
+    "stockNumber": "STK-1017",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2025,
+    "price": 36400,
+    "arrivedAt": "2026-10-29T00:00:00.000Z",
+    "daysInInventory": 36,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-018",
+    "vin": "1GCUYDED2PZ612098",
+    "stockNumber": "STK-1018",
+    "make": "Chevrolet",
+    "model": "Silverado 1500",
+    "year": 2025,
+    "price": 52300,
+    "arrivedAt": "2026-11-08T00:00:00.000Z",
+    "daysInInventory": 26,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-019",
+    "vin": "5J6RW2H82PA093412",
+    "stockNumber": "STK-1019",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2025,
+    "price": 35600,
+    "arrivedAt": "2026-11-16T00:00:00.000Z",
+    "daysInInventory": 18,
+    "currentAction": null,
+    "actionHistory": []
+  },
+  {
+    "id": "veh-020",
+    "vin": "4T1G11AK7RU882314",
+    "stockNumber": "STK-1020",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2025,
+    "price": 31200,
+    "arrivedAt": "2026-11-25T00:00:00.000Z",
+    "daysInInventory": 9,
+    "currentAction": null,
+    "actionHistory": []
+  }
+]
