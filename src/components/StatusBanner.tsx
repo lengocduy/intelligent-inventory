@@ -62,13 +62,13 @@ export function StatusBanner({
     <div
       role={isError ? 'alert' : 'status'}
       aria-live={isError ? 'assertive' : 'polite'}
-      className={`flex flex-col gap-sm rounded-md border p-md sm:flex-row sm:items-center sm:justify-between ${containerClass} ${className}`.trim()}
+      className={`flex flex-col gap-space-sm rounded-md border p-space-md sm:flex-row sm:items-center sm:justify-between ${containerClass} ${className}`.trim()}
     >
-      <div className="flex items-start gap-sm">
+      <div className="flex items-start gap-space-sm">
         <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
         <div>
           <p className="text-sm font-semibold">{title}</p>
-          {message ? <p className="mt-xs text-sm opacity-90">{message}</p> : null}
+          {message ? <p className="mt-space-xs text-sm opacity-90">{message}</p> : null}
         </div>
       </div>
       {actionSlot ? <div className="shrink-0">{actionSlot}</div> : null}

@@ -169,7 +169,7 @@ function ActionModalDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-text-primary/50 p-md backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-text-primary/50 p-space-md backdrop-blur-[1px]"
       onClick={(event) => {
         if (event.target === event.currentTarget && !isSubmitting) {
           onClose();
@@ -181,10 +181,10 @@ function ActionModalDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={headingId}
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-lg border border-border-subtle bg-surface-elevated p-lg shadow-xl"
+        className="my-auto max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-lg border border-border-subtle bg-surface-elevated p-space-lg shadow-xl"
       >
-        <div className="flex items-start justify-between gap-md border-b border-border-subtle pb-md">
-          <div className="space-y-xs">
+        <div className="flex items-start justify-between gap-space-md border-b border-border-subtle pb-space-md">
+          <div className="space-y-space-xs">
             <p className="text-xs font-semibold tracking-wide text-text-muted uppercase">
               {isUpdate ? 'Update Vehicle Action' : 'Log Vehicle Action'}
             </p>
@@ -197,7 +197,7 @@ function ActionModalDialog({
             <p className="font-mono text-xs text-text-secondary">
               VIN {vehicle.vin} · Stock #{vehicle.stockNumber}
             </p>
-            <div className="flex flex-wrap items-center gap-sm pt-xs">
+            <div className="flex flex-wrap items-center gap-space-sm pt-space-xs">
               <span className="font-mono text-xs font-semibold text-text-primary">
                 {vehicle.daysInInventory} days in inventory
               </span>
@@ -216,7 +216,7 @@ function ActionModalDialog({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="mt-md space-y-md">
+        <form onSubmit={handleSubmit} noValidate className="mt-space-md space-y-space-md">
           {error ? (
             <StatusBanner
               tone="error"
@@ -227,7 +227,7 @@ function ActionModalDialog({
                   type="button"
                   onClick={submitCurrentAction}
                   disabled={isSubmitting}
-                  className="inline-flex min-h-11 items-center gap-xs rounded-md border border-status-error-border bg-surface-card px-md py-xs text-sm font-semibold text-status-error hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-11 items-center gap-space-xs rounded-md border border-status-error-border bg-surface-card px-space-md py-space-xs text-sm font-semibold text-status-error hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   <span>Retry</span>
@@ -256,7 +256,7 @@ function ActionModalDialog({
                   setValidationError(null);
                 }
               }}
-              className="mt-xs block min-h-11 w-full rounded-md border border-border-strong bg-surface-card px-sm py-xs text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-space-xs block min-h-11 w-full rounded-md border border-border-strong bg-surface-card px-space-sm py-space-xs text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
             >
               <option value="">Select an action…</option>
               {ACTION_STATUS_OPTIONS.map((option) => (
@@ -269,7 +269,7 @@ function ActionModalDialog({
               <p
                 id={statusErrorId}
                 role="alert"
-                className="mt-xs text-xs font-medium text-status-error"
+                className="mt-space-xs text-xs font-medium text-status-error"
               >
                 {validationError}
               </p>
@@ -277,7 +277,7 @@ function ActionModalDialog({
           </div>
 
           <div>
-            <div className="flex items-center justify-between gap-sm">
+            <div className="flex items-center justify-between gap-space-sm">
               <label
                 htmlFor={noteTextareaId}
                 className="block text-sm font-semibold text-text-primary"
@@ -300,29 +300,29 @@ function ActionModalDialog({
               aria-describedby={noteCounterId}
               placeholder="Add context for your dealership team (e.g., pricing adjustment target)…"
               onChange={(event) => setNote(event.target.value)}
-              className="mt-xs block w-full rounded-md border border-border-strong bg-surface-card p-sm text-sm text-text-primary placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-space-xs block w-full rounded-md border border-border-strong bg-surface-card p-space-sm text-sm text-text-primary placeholder:text-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
             />
           </div>
 
           <section
             aria-label="Recent action history"
-            className="rounded-md border border-border-subtle bg-surface-subtle/50 p-md"
+            className="rounded-md border border-border-subtle bg-surface-subtle/50 p-space-md"
           >
             <h3 className="text-xs font-semibold tracking-wide text-text-secondary uppercase">
               Recent Action History
             </h3>
             {vehicle.actionHistory.length === 0 ? (
-              <p className="mt-xs text-xs text-text-muted">
+              <p className="mt-space-xs text-xs text-text-muted">
                 No previous actions logged for this vehicle.
               </p>
             ) : (
-              <ul className="mt-sm space-y-sm">
+              <ul className="mt-space-sm space-y-space-sm">
                 {vehicle.actionHistory.map((entry, index) => (
                   <li
                     key={`${entry.updatedAt}-${entry.status}-${index}`}
-                    className="rounded-sm border border-border-subtle bg-surface-card p-sm"
+                    className="rounded-sm border border-border-subtle bg-surface-card p-space-sm"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-space-xs">
                       <span className="text-xs font-semibold text-text-primary">
                         {ACTION_STATUS_LABELS[entry.status]}
                       </span>
@@ -334,7 +334,7 @@ function ActionModalDialog({
                       </time>
                     </div>
                     {entry.note ? (
-                      <p className="mt-xs text-xs text-text-secondary">
+                      <p className="mt-space-xs text-xs text-text-secondary">
                         {entry.note}
                       </p>
                     ) : null}
@@ -344,19 +344,19 @@ function ActionModalDialog({
             )}
           </section>
 
-          <div className="flex flex-col-reverse gap-sm border-t border-border-subtle pt-md sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-space-sm border-t border-border-subtle pt-space-md sm:flex-row sm:justify-end">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong bg-surface-card px-md py-sm text-sm font-medium text-text-primary hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong bg-surface-card px-space-md py-space-sm text-sm font-medium text-text-primary hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex min-h-11 items-center justify-center rounded-md border border-status-action-logged-border bg-status-action-logged px-md py-sm text-sm font-semibold text-text-inverse hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-status-action-logged-border bg-status-action-logged px-space-md py-space-sm text-sm font-semibold text-text-inverse hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? 'Saving…' : 'Save Action'}
             </button>

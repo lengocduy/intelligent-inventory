@@ -47,7 +47,7 @@ export class DashboardErrorBoundary extends Component<
   render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <section aria-label="Dashboard error" className="py-md">
+        <section aria-label="Dashboard error" className="py-space-md">
           <StatusBanner
             tone="error"
             title="Something went wrong displaying the inventory dashboard"
@@ -56,7 +56,7 @@ export class DashboardErrorBoundary extends Component<
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="inline-flex min-h-11 items-center gap-xs rounded-md border border-status-error-border bg-surface-card px-md py-sm text-sm font-medium text-status-error hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                className="inline-flex min-h-11 items-center gap-space-xs rounded-md border border-status-error-border bg-surface-card px-space-md py-space-sm text-sm font-medium text-status-error hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 <span>Retry</span>

@@ -39,13 +39,13 @@ export function KpiSummaryCard({
   if (isLoading) {
     return (
       <div
-        className="rounded-lg border border-border-subtle bg-surface-card p-md shadow-xs"
+        className="rounded-lg border border-border-subtle bg-surface-card p-space-md shadow-xs"
         aria-busy="true"
         aria-label={`Loading ${label}`}
       >
         <div className="h-4 w-28 animate-pulse rounded-sm bg-surface-subtle" />
-        <div className="mt-sm h-8 w-20 animate-pulse rounded-sm bg-surface-subtle" />
-        <div className="mt-sm h-3 w-36 animate-pulse rounded-sm bg-surface-subtle" />
+        <div className="mt-space-sm h-8 w-20 animate-pulse rounded-sm bg-surface-subtle" />
+        <div className="mt-space-sm h-3 w-36 animate-pulse rounded-sm bg-surface-subtle" />
       </div>
     );
   }
@@ -54,7 +54,7 @@ export function KpiSummaryCard({
     ? 'ring-2 ring-focus-ring bg-status-aging-bg/40'
     : 'bg-surface-card';
 
-  const baseClass = `w-full rounded-lg border p-md text-left shadow-xs transition-colors ${TONE_BORDER_CLASSES[tone]} ${activeRingClass}`;
+  const baseClass = `w-full rounded-lg border p-space-md text-left shadow-xs transition-colors ${TONE_BORDER_CLASSES[tone]} ${activeRingClass}`;
 
   const content = (
     <>
@@ -62,14 +62,14 @@ export function KpiSummaryCard({
         {label}
       </p>
       <p
-        className={`mt-xs font-mono text-2xl font-semibold ${
+        className={`mt-space-xs font-mono text-2xl font-semibold ${
           hasError ? 'text-text-muted' : TONE_VALUE_CLASSES[tone]
         }`}
       >
         {hasError ? '—' : value}
       </p>
       {sublabel ? (
-        <p className="mt-xs text-xs text-text-muted">{sublabel}</p>
+        <p className="mt-space-xs text-xs text-text-muted">{sublabel}</p>
       ) : null}
     </>
   );

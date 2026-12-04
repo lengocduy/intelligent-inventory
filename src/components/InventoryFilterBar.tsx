@@ -39,18 +39,18 @@ export function InventoryFilterBar({
     sortBy !== DEFAULT_SORT_BY;
 
   const selectBaseClass =
-    'min-h-11 w-full rounded-md border border-border-strong bg-surface-card px-sm py-xs text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50';
+    'min-h-11 w-full rounded-md border border-border-strong bg-surface-card px-space-sm py-space-xs text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50';
 
   return (
     <section
       aria-label="Inventory filters and sorting"
-      className="rounded-lg border border-border-subtle bg-surface-card p-md shadow-xs"
+      className="rounded-lg border border-border-subtle bg-surface-card p-space-md shadow-xs"
     >
-      <div className="grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-6 lg:items-end">
+      <div className="grid grid-cols-1 gap-space-md sm:grid-cols-2 lg:grid-cols-6 lg:items-end">
         <div>
           <label
             htmlFor="filter-make"
-            className="mb-xs block text-xs font-medium text-text-secondary"
+            className="mb-space-xs block text-xs font-medium text-text-secondary"
           >
             Make
           </label>
@@ -78,7 +78,7 @@ export function InventoryFilterBar({
         <div>
           <label
             htmlFor="filter-model"
-            className="mb-xs block text-xs font-medium text-text-secondary"
+            className="mb-space-xs block text-xs font-medium text-text-secondary"
           >
             Model
           </label>
@@ -106,7 +106,7 @@ export function InventoryFilterBar({
         <div>
           <label
             htmlFor="filter-age-bracket"
-            className="mb-xs block text-xs font-medium text-text-secondary"
+            className="mb-space-xs block text-xs font-medium text-text-secondary"
           >
             Age Bracket
           </label>
@@ -133,7 +133,7 @@ export function InventoryFilterBar({
         <div>
           <label
             htmlFor="sort-by"
-            className="mb-xs block text-xs font-medium text-text-secondary"
+            className="mb-space-xs block text-xs font-medium text-text-secondary"
           >
             Sort By
           </label>
@@ -163,7 +163,7 @@ export function InventoryFilterBar({
                 agingOnly: !filters.agingOnly,
               })
             }
-            className={`inline-flex min-h-11 w-full items-center justify-center gap-xs rounded-md border px-sm py-xs text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`inline-flex min-h-11 w-full items-center justify-center gap-space-xs rounded-md border px-space-sm py-space-xs text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50 ${
               filters.agingOnly
                 ? 'border-status-aging-border bg-status-aging-bg text-status-aging'
                 : 'border-border-strong bg-surface-card text-text-primary hover:bg-surface-subtle'
@@ -179,7 +179,7 @@ export function InventoryFilterBar({
             type="button"
             disabled={disabled || !hasActiveFilters}
             onClick={onReset}
-            className="inline-flex min-h-11 w-full items-center justify-center gap-xs rounded-md border border-border-strong bg-surface-card px-sm py-xs text-sm font-medium text-text-secondary transition-colors hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-space-xs rounded-md border border-border-strong bg-surface-card px-space-sm py-space-xs text-sm font-medium text-text-secondary transition-colors hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50"
           >
             <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Reset Filters</span>
