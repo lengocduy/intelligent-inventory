@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActionModal } from '@/components/ActionModal';
 import { InventoryFilterBar } from '@/components/InventoryFilterBar';
 import { InventoryList } from '@/components/InventoryList';
 import { KpiSummaryCard } from '@/components/KpiSummaryCard';
@@ -12,9 +13,18 @@ import {
   getAvailableModels,
   sortVehicles,
 } from '@/domain/inventoryRules';
-import { DEFAULT_FILTERS, DEFAULT_SORT_BY } from '@/lib/constants';
-import { fetchVehicles } from '@/lib/inventoryClient';
-import type { InventoryFilters, SortOption, Vehicle } from '@/types';
+import {
+  ACTION_STATUS_LABELS,
+  DEFAULT_FILTERS,
+  DEFAULT_SORT_BY,
+} from '@/lib/constants';
+import { fetchVehicles, updateVehicleAction } from '@/lib/inventoryClient';
+import type {
+  InventoryFilters,
+  SortOption,
+  UpdateActionPayload,
+  Vehicle,
+} from '@/types';
 
 export interface DashboardShellProps {
   onSelectVehicleForAction?: (vehicle: Vehicle) => void;
@@ -40,6 +50,18 @@ export function DashboardShell({
   const [readOnlyFallback, setReadOnlyFallback] = useState(false);
   const [filters, setFilters] = useState<InventoryFilters>(DEFAULT_FILTERS);
   const [sortBy, setSortBy] = useState<SortOption>(DEFAULT_SORT_BY);
+  const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(
+    null,
+  );
+  const [isSubmittingAction, setIsSubmittingAction] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [actionToast, setActionToast] = useState<{
+    vehicleLabel: string;
+    actionLabel: string;
+  } | null>(null);
+
+  const triggerButtonRef = useRef<HTMLElement | null>(null);
+  const wasModalOpenRef = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -142,6 +164,78 @@ export function DashboardShell({
     }));
   }, []);
 
+  const selectedVehicle = useMemo(
+    () => vehicles.find((vehicle) => vehicle.id === selectedVehicleId) ?? null,
+    [vehicles, selectedVehicleId],
+  );
+
+  useEffect(() => {
+    if (wasModalOpenRef.current && !selectedVehicle) {
+      triggerButtonRef.current?.focus();
+    }
+    wasModalOpenRef.current = Boolean(selectedVehicle);
+  }, [selectedVehicle]);
+
+  const handleSelectVehicleForAction = useCallback(
+    (vehicle: Vehicle) => {
+      triggerButtonRef.current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      setSelectedVehicleId(vehicle.id);
+      setActionError(null);
+      onSelectVehicleForAction?.(vehicle);
+    },
+    [onSelectVehicleForAction],
+  );
+
+  const handleCloseActionModal = useCallback(() => {
+    if (isSubmittingAction) {
+      return;
+    }
+    setSelectedVehicleId(null);
+    setActionError(null);
+  }, [isSubmittingAction]);
+
+  const handleSubmitAction = useCallback(
+    async (payload: UpdateActionPayload) => {
+      if (!selectedVehicle || isSubmittingAction) {
+        return;
+      }
+
+      setIsSubmittingAction(true);
+      setActionError(null);
+
+      try {
+        const result = await updateVehicleAction(selectedVehicle.id, payload, {
+          vehicle: selectedVehicle,
+        });
+        setVehicles((prev) =>
+          prev.map((item) =>
+            item.id === result.vehicle.id ? result.vehicle : item,
+          ),
+        );
+        if (result.readOnlyFallback) {
+          setReadOnlyFallback(true);
+        }
+        setSelectedVehicleId(null);
+        setActionToast({
+          vehicleLabel: `${result.vehicle.year} ${result.vehicle.make} ${result.vehicle.model}`,
+          actionLabel: ACTION_STATUS_LABELS[payload.actionStatus],
+        });
+      } catch (err) {
+        setActionError(
+          err instanceof Error && err.message
+            ? err.message
+            : 'Unable to save action. Please try again.',
+        );
+      } finally {
+        setIsSubmittingAction(false);
+      }
+    },
+    [isSubmittingAction, selectedVehicle],
+  );
+
   const hasError = Boolean(error);
   const isFiltered = kpi.filteredCount !== kpi.totalStock;
 
@@ -154,6 +248,25 @@ export function DashboardShell({
           message="The server store is currently read-only. Showing cached local inventory for this browser session."
         />
       ) : null}
+
+      <div aria-live="polite" aria-atomic="true">
+        {actionToast ? (
+          <StatusBanner
+            tone="success"
+            title="Action Saved"
+            message={`${actionToast.actionLabel} saved for ${actionToast.vehicleLabel}.`}
+            actionSlot={
+              <button
+                type="button"
+                onClick={() => setActionToast(null)}
+                className="inline-flex min-h-11 items-center rounded-md border border-status-standard-border bg-surface-card px-md py-xs text-xs font-semibold text-status-standard hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+              >
+                Dismiss
+              </button>
+            }
+          />
+        ) : null}
+      </div>
 
       <section
         aria-label="Inventory summary metrics"
@@ -231,7 +344,16 @@ export function DashboardShell({
         error={error}
         onRetry={handleRetry}
         onResetFilters={handleResetFilters}
-        onSelectVehicleForAction={onSelectVehicleForAction}
+        onSelectVehicleForAction={handleSelectVehicleForAction}
+      />
+
+      <ActionModal
+        vehicle={selectedVehicle}
+        isOpen={Boolean(selectedVehicle)}
+        isSubmitting={isSubmittingAction}
+        error={actionError}
+        onClose={handleCloseActionModal}
+        onSubmit={handleSubmitAction}
       />
     </div>
   );
