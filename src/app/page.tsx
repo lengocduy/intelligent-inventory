@@ -1,3 +1,6 @@
+import { DashboardErrorBoundary } from '@/components/DashboardErrorBoundary';
+import { DashboardShell } from '@/components/DashboardShell';
+
 export default function HomePage() {
   return (
     <main className="mx-auto max-w-7xl px-md py-xl">
@@ -9,6 +12,9 @@ export default function HomePage() {
           Monitor dealership aging stock (&gt;90 days) and log corrective actions.
         </p>
       </header>
+      <DashboardErrorBoundary>
+        <DashboardShell />
+      </DashboardErrorBoundary>
     </main>
   );
 }
