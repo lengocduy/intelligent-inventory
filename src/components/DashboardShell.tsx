@@ -240,7 +240,7 @@ export function DashboardShell({
   const isFiltered = kpi.filteredCount !== kpi.totalStock;
 
   return (
-    <div className="space-y-lg">
+    <div className="space-y-space-lg">
       {!isLoading && !hasError && readOnlyFallback ? (
         <StatusBanner
           tone="warning"
@@ -259,7 +259,7 @@ export function DashboardShell({
               <button
                 type="button"
                 onClick={() => setActionToast(null)}
-                className="inline-flex min-h-11 items-center rounded-md border border-status-standard-border bg-surface-card px-md py-xs text-xs font-semibold text-status-standard hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                className="inline-flex min-h-11 items-center rounded-md border border-status-standard-border bg-surface-card px-space-md py-space-xs text-xs font-semibold text-status-standard hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 Dismiss
               </button>
@@ -270,7 +270,7 @@ export function DashboardShell({
 
       <section
         aria-label="Inventory summary metrics"
-        className="grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4"
+        className="grid grid-cols-1 gap-space-md sm:grid-cols-2 lg:grid-cols-4"
       >
         <KpiSummaryCard
           label="Total Stock"

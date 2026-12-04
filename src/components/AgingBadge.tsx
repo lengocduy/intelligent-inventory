@@ -42,7 +42,7 @@ export function AgingBadge({ daysInInventory, className = '' }: AgingBadgeProps)
 
   return (
     <span
-      className={`inline-flex items-center gap-xs rounded-sm border px-sm py-xs text-xs font-semibold whitespace-nowrap ${containerClass} ${className}`.trim()}
+      className={`inline-flex items-center gap-space-xs rounded-sm border px-space-sm py-space-xs text-xs font-semibold whitespace-nowrap ${containerClass} ${className}`.trim()}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>{label}</span>

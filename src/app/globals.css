@@ -96,11 +96,11 @@
   --color-status-error-bg: var(--color-status-error-bg);
   --color-status-error-border: var(--color-status-error-border);
 
-  --spacing-xs: var(--space-xs);
-  --spacing-sm: var(--space-sm);
-  --spacing-md: var(--space-md);
-  --spacing-lg: var(--space-lg);
-  --spacing-xl: var(--space-xl);
+  --spacing-space-xs: var(--space-xs);
+  --spacing-space-sm: var(--space-sm);
+  --spacing-space-md: var(--space-md);
+  --spacing-space-lg: var(--space-lg);
+  --spacing-space-xl: var(--space-xl);
 
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
