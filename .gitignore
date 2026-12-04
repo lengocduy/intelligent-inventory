@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Next.js build & cache
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Local runtime mock JSON store
+.data/
+
+# Scratch & temporary files
+.temp/
+
+# Test & coverage outputs
+coverage/
+*.lcov
+.nyc_output/
+
+# Local environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# OS & editor artifacts
+.DS_Store
+*.log
+npm-debug.log*
